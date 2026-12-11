@@ -7,7 +7,7 @@ Each release entry states both, so a consumer can read compat at a glance.
 
 ## [Unreleased]
 
-## [0.7.0] — 2026-12-13
+## [0.7.0] — 2026-12-11
 
 Breaking API change (0.x minor).
 
