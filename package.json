@@ -28,10 +28,6 @@
       "types": "./lib/bus-emit.d.mts",
       "default": "./lib/bus-emit.mjs"
     },
-    "./runtime": {
-      "types": "./lib/runtime.d.mts",
-      "default": "./lib/runtime.mjs"
-    },
     "./package.json": "./package.json"
   },
   "main": "./lib/index.mjs",
@@ -72,7 +68,7 @@
     "README.md"
   ],
   "scripts": {
-    "test": "node test/smoke.mjs && node test/coherence.mjs",
+    "test": "node test/smoke.mjs && node test/coherence.mjs && node --test test/team-runtime.mjs",
     "typecheck": "tsc -p test/types/tsconfig.json"
   },
   "dependencies": {

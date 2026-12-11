@@ -7,6 +7,17 @@ Each release entry states both, so a consumer can read compat at a glance.
 
 ## [Unreleased]
 
+Version class: breaking API change (0.x minor). The release version is not assigned yet.
+
+### Fixed
+- Allow evidence operations when Crew selects its team authentication profile.
+  Storage stays in the configured local root; no Postgres storage driver is added.
+
+### Removed
+- Remove the runtime-profile resolver and guard exports. Crew owns authentication;
+  consumers should call the evidence APIs directly. The `wicked-ledger/runtime`
+  subpath and the runtime-only `createDomainStore({ env })` option are also removed.
+
 ## [0.6.1] — 2026-11-06
 
 ### Fixed
