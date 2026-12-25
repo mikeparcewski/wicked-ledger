@@ -10,7 +10,7 @@ Each release entry states both, so a consumer can read compat at a glance.
 Contracts: `schema_version` **3** and `manifest_version` **2.1.0** (both unchanged).
 
 ### Fixed
-- `create`, `update` and `delete` refuse an id that is not a single path segment
+- `create`, `update` and `delete` refuse an id that contains `/` or `\`, or is `.` or `..`
   (`ERR_INVALID_RECORD`). An id such as `../verdicts/<id>` used to reach outside its table and could
   change another table's record (#18).
 
