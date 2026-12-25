@@ -7,6 +7,16 @@ Each release entry states both, so a consumer can read compat at a glance.
 
 ## [Unreleased]
 
+Contracts: `schema_version` **3** and `manifest_version` **2.1.0** (both unchanged).
+
+### Fixed
+- `create`, `update` and `delete` refuse an id that contains `/` or `\`, or is `.` or `..`
+  (`ERR_INVALID_RECORD`). An id such as `../verdicts/<id>` used to reach outside its table and could
+  change another table's record (#18).
+
+### Documentation
+- The README says to call `rebuildIndex()` after editing the JSON files outside the store (#18).
+
 ## [0.7.0] — 2026-12-11
 
 Breaking API change (0.x minor).

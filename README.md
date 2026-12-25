@@ -20,7 +20,9 @@ and the next open (or `rebuildIndex()`) reconciles the index from JSON. A
 ledger whose index was written by a **newer** wicked-ledger refuses every write
 with `ERR_INDEX_NEWER_VERSION` (reads still work from JSON). Callers that run
 `buildOracleQuery` SQL against the index themselves should check
-`stats().index_coherent` first.
+`stats().index_coherent` first. Edits made to the JSON files outside the store
+are not detected in every read (a filtered `list` can miss an edited record):
+call `rebuildIndex()` after making any.
 
 <!-- historical -->
 > **Provenance.** These modules were extracted from the (now retired)

@@ -170,7 +170,7 @@ export type DomainStoreStats =
  * Error codes thrown by CRUD methods:
  *  - ERR_INVALID_SOURCE      — table name outside the allowlist
  *  - ERR_INVALID_VERDICT     — verdicts.create/update whose (merged) record has an out-of-enum or missing verdict
- *  - ERR_INVALID_RECORD      — create/update whose (merged) record misses a required column or has a dangling foreign key
+ *  - ERR_INVALID_RECORD      — create/update whose (merged) record misses a required column or has a dangling foreign key; create/update/delete with an id that contains / or \\, or is . or ..
  *  - ERR_INDEX_NEWER_VERSION — any write while the index belongs to a newer wicked-ledger (reads still work)
  *  - ERR_REBUILD_INCOMPLETE  — rebuildIndex() could not index every canonical JSON record
  *  - ERR_JSON_WRITE_FAILED   — canonical JSON store unavailable (EACCES/ENOSPC/...)
