@@ -485,6 +485,18 @@ process.stdout.write("F23 — ids are strings: create refuses others; a legacy n
     for (const id of [1, 0, ""]) throwsCode(() => store.create("runs", { ...base, id }), "ERR_INVALID_RECORD");
     assert.equal(readdirSync(join(root, "runs")).length, before);
   });
+  check("create refuses a path-shaped id: no other table's record is overwritten (#18)", () => {
+    const file = join(root, "scenarios", `${scenario.id}.json`);
+    const before = readFileSync(file, "utf8");
+    const runs = readdirSync(join(root, "runs"));
+    for (const id of [`../scenarios/${scenario.id}`, `..\\scenarios\\${scenario.id}`, "/abs", "sub/x", ".", ".."]) {
+      throwsCode(() => store.create("runs", { ...base, id }), "ERR_INVALID_RECORD");
+    }
+    assert.equal(readFileSync(file, "utf8"), before);
+    assert.deepEqual(readdirSync(join(root, "runs")), runs);
+    assert.equal(store.create("runs", { ...base, id: "run..1.a" }).id, "run..1.a");
+    store.delete("runs", "run..1.a");
+  });
   // A legacy record with a numeric id, written as an older ledger would have:
   // canonical 1.json { id: 1 }, and the index holds the id as better-sqlite3 binds it.
   const legacy = { ...base, id: 1, crew_run_id: "crew-A", created_at: "2026-01-01T00:00:00.000Z", updated_at: "2026-01-01T00:00:00.000Z", deleted: 0, deleted_at: null };
